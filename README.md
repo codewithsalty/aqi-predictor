@@ -27,7 +27,7 @@ Pearls AQI forecasts Islamabad's air quality one, two and three days ahead. I bu
 
 <br/>
 
-<h3><a href="#readme"><img src="assets/readme/s-flow.svg" width="100%" alt="Architecture"/></a></h3>
+<h3><a href="#readme"><img src="assets/readme/s-flow.svg" width="100%" alt="MLOps pipeline"/></a></h3>
 
 <p align="center"><a href="#readme"><img src="assets/readme/flow.svg" width="100%" alt="Open-Meteo to features to MongoDB to training to FastAPI to Next.js"/></a></p>
 
