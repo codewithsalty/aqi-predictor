@@ -1,243 +1,178 @@
-﻿# Pearls AQI Predictor - Islamabad Forecast Lab
-
-[![Live Dashboard](https://img.shields.io/badge/Live%20Dashboard-Vercel-111827?style=for-the-badge&logo=vercel&logoColor=white)](https://pearls-aqi.vercel.app/)
-[![Backend API](https://img.shields.io/badge/FastAPI-Render-0f766e?style=for-the-badge&logo=fastapi&logoColor=white)](https://aqi-predictor-api-cuec.onrender.com/docs)
-[![Automation](https://img.shields.io/badge/GitHub%20Actions-Automated-2563eb?style=for-the-badge&logo=githubactions&logoColor=white)](https://github.com/codewithsalty/aqi-predictor/actions)
-[![MongoDB Atlas](https://img.shields.io/badge/MongoDB%20Atlas-Feature%20Store-16a34a?style=for-the-badge&logo=mongodb&logoColor=white)](https://www.mongodb.com/atlas)
-
-Pearls AQI Predictor is my end-to-end Data Sciences internship project for forecasting the next 3 days of AQI in Islamabad, Pakistan.
-
-I built this as a working ML product, not just a notebook. The system collects live air quality data, engineers features, stores them in MongoDB Atlas, trains multiple models automatically, registers champion models, and serves predictions through a FastAPI backend and a Next.js dashboard.
-
-## Live Links
-
-| Item | Link |
-|---|---|
-| Live frontend | https://pearls-aqi.vercel.app/ |
-| Forecast dashboard | https://pearls-aqi.vercel.app/dashboard |
-| Backend API | https://aqi-predictor-api-cuec.onrender.com |
-| FastAPI docs | https://aqi-predictor-api-cuec.onrender.com/docs |
-| Final report PDF | [documentation/Pearls_AQI_Predictor_Final_Internship_Report.pdf](documentation/Pearls_AQI_Predictor_Final_Internship_Report.pdf) |
-
-## Project Screenshots
+<p align="center"><img src="assets/readme/hero.svg" width="100%" alt="Pearls AQI: three-day air quality forecasts for Islamabad"/></p>
 
 <p align="center">
-  <img src="assets/readme/frontend-landing.png" width="49%" alt="Pearls AQI landing page" />
-  <img src="assets/readme/frontend-dashboard.png" width="49%" alt="Pearls AQI dashboard" />
+  <a href="https://pearls-aqi.vercel.app/dashboard"><img src="assets/readme/b-demo.svg" width="23%" alt="Live dashboard"/></a>
+  <a href="https://aqi-predictor-api-cuec.onrender.com/docs"><img src="assets/readme/b-api.svg" width="23%" alt="API docs"/></a>
+  <a href="documentation/Pearls_AQI_Predictor_Final_Internship_Report.pdf"><img src="assets/readme/b-report.svg" width="23%" alt="Final report"/></a>
+</p>
+
+<p align="center"><img src="assets/readme/stats.svg" width="100%" alt="72 hour horizon, 4 model types, hourly ingestion, daily retraining"/></p>
+
+<br/>
+
+<h3><img src="assets/readme/s-overview.svg" width="100%" alt="Overview"/></h3>
+
+Pearls AQI forecasts Islamabad's air quality one, two and three days ahead. I built it as my 10Pearls data science internship project, and as a working product rather than a notebook: it collects its own data, retrains itself, picks the best model per horizon and serves the forecast to a live dashboard.
+
+<p align="center">
+  <img src="assets/readme/frontend-landing.png" width="49%" alt="Landing page"/>
+  <img src="assets/readme/frontend-dashboard.png" width="49%" alt="Forecast dashboard"/>
 </p>
 
 <p align="center">
-  <img src="assets/readme/frontend-methodology.png" width="49%" alt="Methodology page" />
-  <img src="assets/readme/frontend-about-salman.png" width="49%" alt="About Salman page" />
+  <img src="assets/readme/frontend-methodology.png" width="49%" alt="Methodology page"/>
+  <img src="assets/readme/eda-daily-aqi-trend.png" width="49%" alt="Daily AQI trend"/>
 </p>
 
-## What The System Does
 
-- Predicts Islamabad AQI for Day +1, Day +2, and Day +3.
-- Uses live API-based weather and pollutant data from Open-Meteo.
-- Stores processed features in MongoDB Atlas as a cloud feature store.
-- Trains multiple models: Ridge, Random Forest, Gradient Boosting, and MLP Neural Net.
-- Evaluates models using RMSE, MAE, and R2.
-- Selects champion models dynamically instead of hardcoding a winner.
-- Stores model registry metadata and model binaries through MongoDB Atlas and GridFS.
-- Runs automated feature and training pipelines using GitHub Actions.
-- Serves predictions through a deployed FastAPI backend on Render.
-- Presents results through a deployed Next.js frontend on Vercel.
-- Includes EDA, feature importance style evidence, quality audit checks, and pipeline evidence.
+<br/>
 
-## Architecture
+<h3><img src="assets/readme/s-flow.svg" width="100%" alt="Architecture"/></h3>
 
-```text
-Open-Meteo APIs
-   |
-   | hourly GitHub Actions feature pipeline
-   v
-MongoDB Atlas Feature Store
-   |
-   | daily/catch-up GitHub Actions training pipeline
-   v
-Model Metrics + Model Registry + GridFS Artifacts
-   |
-   | inference endpoints
-   v
-FastAPI Backend on Render
-   |
-   | public API calls
-   v
-Next.js Frontend on Vercel
-```
+<p align="center"><img src="assets/readme/flow.svg" width="100%" alt="Open-Meteo to features to MongoDB to training to FastAPI to Next.js"/></p>
 
-## Latest Forecast Snapshot
+<br/>
 
-The live backend returns the latest 3-day Islamabad forecast from the model registry.
+<h3><img src="assets/readme/s-results.svg" width="100%" alt="Results"/></h3>
 
-| Horizon | Date | Predicted AQI | Risk | Champion model |
-|---|---:|---:|---|---|
-| Day +1 | 2026-06-08 | 87.89 | Moderate | ridge |
-| Day +2 | 2026-06-09 | 86.41 | Moderate | random_forest |
-| Day +3 | 2026-06-10 | 100.50 | Unhealthy for Sensitive Groups | random_forest |
+Every training run compares Ridge, Random Forest, Gradient Boosting and an MLP, then promotes a champion for each horizon. This is the June 2026 snapshot:
 
-The dashboard also supports model override, so individual trained models can be compared against the automatic horizon champions.
-
-## Model Training Summary
-
-The training pipeline reads historical features from MongoDB Atlas, creates future targets for 1-day, 2-day, and 3-day forecasting, trains all candidate models, evaluates them, and stores the full result in the cloud registry.
-
-| Horizon | Selected champion | RMSE | MAE | R2 |
+| Horizon | Champion | RMSE | MAE | R2 |
 |---|---|---:|---:|---:|
-| Day +1 | ridge | 12.19 | 8.88 | 0.507 |
-| Day +2 | random_forest | 22.24 | 16.54 | -0.673 |
-| Day +3 | random_forest | 24.10 | 17.45 | -0.973 |
+| Day +1 | Ridge | 12.19 | 8.88 | 0.507 |
+| Day +2 | Random Forest | 22.24 | 16.54 | -0.673 |
+| Day +3 | Random Forest | 24.10 | 17.45 | -0.973 |
 
-Overall leaderboard winner: `random_forest`.
+Day +1 is useful. A negative R2 means days +2 and +3 still do worse than predicting the average, so treat them as experimental. More history in the feature store is the next step.
 
-## Cloud Evidence
+<br/>
 
-### MongoDB Atlas
+<h3><img src="assets/readme/s-auto.svg" width="100%" alt="Automation"/></h3>
 
-<p align="center">
-  <img src="assets/readme/atlas-collections.png" width="49%" alt="MongoDB Atlas collections" />
-  <img src="assets/readme/atlas-features-v1.png" width="49%" alt="MongoDB Atlas feature store" />
-</p>
+| Workflow | Schedule | Job |
+|---|---|---|
+| [`feature-pipeline.yml`](.github/workflows/feature-pipeline.yml) | Hourly, with a backup trigger | Fetch, engineer and store features without duplicates |
+| [`training-pipeline.yml`](.github/workflows/training-pipeline.yml) | Daily, with catch-up runs | Train, evaluate, register and predict |
+| [`manual-recovery.yml`](.github/workflows/manual-recovery.yml) | On demand | Recover from a skipped run |
 
-<p align="center">
-  <img src="assets/readme/atlas-model-registry.png" width="49%" alt="MongoDB Atlas model registry" />
-  <img src="assets/readme/atlas-model-metrics.png" width="49%" alt="MongoDB Atlas model metrics" />
-</p>
+<br/>
 
-<p align="center">
-  <img src="assets/readme/atlas-predictions.png" width="49%" alt="MongoDB Atlas predictions" />
-  <img src="assets/readme/atlas-quality-audits.png" width="49%" alt="MongoDB Atlas quality audits" />
-</p>
+<h3><img src="assets/readme/s-stack.svg" width="100%" alt="Tech stack"/></h3>
 
-<p align="center">
-  <img src="assets/readme/atlas-pipeline-runs.png" width="80%" alt="MongoDB Atlas pipeline run logs" />
-</p>
+<p align="center"><img src="assets/readme/stack.svg" width="100%" alt="Python, scikit-learn, Pandas, MongoDB, FastAPI, GitHub Actions, Next.js 14, Vercel"/></p>
 
-### GitHub Actions Automation
+<br/>
 
-<p align="center">
-  <img src="assets/readme/github-actions-green.png" width="49%" alt="GitHub Actions green runs" />
-  <img src="assets/readme/github-feature-pipeline-runs.png" width="49%" alt="Feature pipeline runs" />
-</p>
+<h3><img src="assets/readme/s-start.svg" width="100%" alt="Quick start"/></h3>
 
-<p align="center">
-  <img src="assets/readme/github-training-pipeline-runs.png" width="80%" alt="Training pipeline runs" />
-</p>
-
-### Backend and Frontend Deployments
-
-<p align="center">
-  <img src="assets/readme/render-service.png" width="49%" alt="Render backend service" />
-  <img src="assets/readme/render-events.png" width="49%" alt="Render deploy events" />
-</p>
-
-<p align="center">
-  <img src="assets/readme/vercel-deployment.png" width="49%" alt="Vercel deployment" />
-  <img src="assets/readme/vercel-logs.png" width="49%" alt="Vercel logs" />
-</p>
-
-### API, EDA, and Submission Proof
-
-<p align="center">
-  <img src="assets/readme/backend-fastapi-docs.png" width="49%" alt="FastAPI docs" />
-  <img src="assets/readme/backend-api-evidence.png" width="49%" alt="Backend API evidence" />
-</p>
-
-<p align="center">
-  <img src="assets/readme/eda-daily-aqi-trend.png" width="49%" alt="EDA daily AQI trend" />
-  <img src="assets/readme/local-artifact-evidence.png" width="49%" alt="Local artifact evidence" />
-</p>
-
-<p align="center">
-  <img src="assets/readme/candidate-portal-submission.png" width="80%" alt="Candidate portal submission proof" />
-</p>
-
-## Automation Details
-
-### Feature Pipeline
-
-Workflow file: `.github/workflows/feature-pipeline.yml`
-
-- Runs on GitHub Actions schedule.
-- Has primary and backup cron triggers because GitHub scheduled runners can be delayed.
-- Fetches current Islamabad air quality and weather data.
-- Engineers features and stores them in MongoDB Atlas.
-- Uses deduplication so repeated scheduled runs do not corrupt the feature store.
-- Logs each run to the `pipeline_runs` collection.
-
-### Training Pipeline
-
-Workflow file: `.github/workflows/training-pipeline.yml`
-
-- Runs daily and also includes catch-up logic after feature runs.
-- Fetches historical feature data from MongoDB Atlas.
-- Trains Ridge, Random Forest, Gradient Boosting, and MLP Neural Net models.
-- Evaluates with RMSE, MAE, and R2.
-- Saves model metrics, model registry records, and model artifacts.
-- Generates latest 3-day prediction records.
-
-### Manual Recovery
-
-Workflow file: `.github/workflows/manual-recovery.yml`
-
-This exists so I can manually recover the system if any external platform delays or skips a scheduled run.
-
-## Repository Structure
-
-```text
-backend/               FastAPI service, database layer, feature pipeline, training code
-frontend/              Next.js frontend product dashboard
-.github/workflows/     Feature, training, and manual recovery automation
-assets/readme/         Public screenshots used inside this README
-documentation/         Final internship report PDF only
-render.yaml            Render deployment blueprint
-```
-
-## Local Setup
-
-### Backend
+**Backend**
 
 ```bash
 cd backend
 python -m venv .venv
-.venv\Scripts\activate
+source .venv/bin/activate   # Windows: .venv\Scripts\activate
 pip install -r requirements.txt
+cp .env.example .env        # then set MONGODB_URI
 uvicorn app.api:app --reload --port 8000
 ```
 
-Required backend environment variables:
-
-```env
-MONGODB_URI=your_mongodb_atlas_uri
-MONGODB_DB_NAME=aqi_predictor
-CITY=Islamabad
-LATITUDE=33.6844
-LONGITUDE=73.0479
-```
-
-### Frontend
+**Frontend**
 
 ```bash
 cd frontend
 npm install
+cp .env.local.example .env.local
 npm run dev
 ```
 
-The frontend reads the backend URL from its environment configuration. For local testing, point it to the local FastAPI server or to the deployed Render API.
+`NEXT_PUBLIC_API_BASE_URL` points at the deployed API by default. Change it to `http://localhost:8000` to use your own backend.
 
-## Final Submission
+| Endpoint | Returns |
+|---|---|
+| `GET /predict` | The three-day forecast |
+| `GET /metrics/latest` | Latest model metrics |
+| `GET /models/latest` | Current champions |
+| `GET /quality/latest` | Latest data quality audit |
+| `GET /pipeline/health` | Pipeline status |
 
-The candidate portal requested a public GitHub repository link. This repository contains the working project code, deployed frontend/backend links, automation workflows, screenshots, evidence, and final report PDF.
+<br/>
 
-Final report PDF:
+<h3><img src="assets/readme/s-evidence.svg" width="100%" alt="Evidence"/></h3>
 
-[documentation/Pearls_AQI_Predictor_Final_Internship_Report.pdf](documentation/Pearls_AQI_Predictor_Final_Internship_Report.pdf)
+<details>
+<summary><b>MongoDB Atlas</b></summary>
+<br/>
 
-## Built By
+<p align="center">
+  <img src="assets/readme/atlas-collections.png" width="49%" alt="Atlas collections"/>
+  <img src="assets/readme/atlas-features-v1.png" width="49%" alt="Atlas features v1"/>
+</p>
 
-Salman Khan
+<p align="center">
+  <img src="assets/readme/atlas-model-registry.png" width="49%" alt="Atlas model registry"/>
+  <img src="assets/readme/atlas-model-metrics.png" width="49%" alt="Atlas model metrics"/>
+</p>
 
-- GitHub: https://github.com/codewithsalty
-- Live project: https://pearls-aqi.vercel.app/
-- Backend API: https://aqi-predictor-api-cuec.onrender.com/docs
+<p align="center">
+  <img src="assets/readme/atlas-predictions.png" width="49%" alt="Atlas predictions"/>
+  <img src="assets/readme/atlas-quality-audits.png" width="49%" alt="Atlas quality audits"/>
+</p>
+
+<p align="center">
+  <img src="assets/readme/atlas-pipeline-runs.png" width="98%" alt="Atlas pipeline runs"/>
+</p>
+
+
+</details>
+
+<details>
+<summary><b>GitHub Actions</b></summary>
+<br/>
+
+<p align="center">
+  <img src="assets/readme/github-actions-green.png" width="49%" alt="Passing runs"/>
+  <img src="assets/readme/github-feature-pipeline-runs.png" width="49%" alt="Feature pipeline runs"/>
+</p>
+
+<p align="center">
+  <img src="assets/readme/github-training-pipeline-runs.png" width="98%" alt="Training pipeline runs"/>
+</p>
+
+
+</details>
+
+<details>
+<summary><b>Deployments and API</b></summary>
+<br/>
+
+<p align="center">
+  <img src="assets/readme/render-service.png" width="49%" alt="Render service"/>
+  <img src="assets/readme/render-events.png" width="49%" alt="Render events"/>
+</p>
+
+<p align="center">
+  <img src="assets/readme/vercel-deployment.png" width="49%" alt="Vercel deployment"/>
+  <img src="assets/readme/vercel-logs.png" width="49%" alt="Vercel logs"/>
+</p>
+
+<p align="center">
+  <img src="assets/readme/backend-fastapi-docs.png" width="49%" alt="FastAPI docs"/>
+  <img src="assets/readme/backend-api-evidence.png" width="49%" alt="API evidence"/>
+</p>
+
+<p align="center">
+  <img src="assets/readme/local-artifact-evidence.png" width="49%" alt="Local artifacts"/>
+  <img src="assets/readme/candidate-portal-submission.png" width="49%" alt="Portal submission"/>
+</p>
+
+
+</details>
+
+
+<br/>
+
+<p align="center"><img src="assets/readme/footer.svg" width="100%" alt="Built by Salman Khan"/></p>
+
+<p align="center">
+  <a href="https://github.com/codewithsalty">GitHub</a> &nbsp;·&nbsp; <a href="https://www.linkedin.com/in/s4lmankhan">LinkedIn</a> &nbsp;·&nbsp; <a href="https://salman-khan.dev">Portfolio</a> &nbsp;·&nbsp; <a href="mailto:codewithsalty@gmail.com">Email</a>
+</p>
