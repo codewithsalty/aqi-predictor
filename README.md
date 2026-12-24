@@ -1,4 +1,4 @@
-<p align="center"><img src="assets/readme/hero.svg" width="100%" alt="Pearls AQI: three-day air quality forecasts for Islamabad"/></p>
+<p align="center"><a href="https://pearls-aqi.vercel.app"><img src="assets/readme/hero.svg" width="100%" alt="Pearls AQI: three-day air quality forecasts for Islamabad"/></a></p>
 
 <p align="center">
   <a href="https://pearls-aqi.vercel.app/dashboard"><img src="assets/readme/b-demo.svg" width="23%" alt="Live dashboard"/></a>
@@ -6,11 +6,11 @@
   <a href="documentation/Pearls_AQI_Predictor_Final_Internship_Report.pdf"><img src="assets/readme/b-report.svg" width="23%" alt="Final report"/></a>
 </p>
 
-<p align="center"><img src="assets/readme/stats.svg" width="100%" alt="72 hour horizon, 4 model types, hourly ingestion, daily retraining"/></p>
+<p align="center"><a href="https://pearls-aqi.vercel.app"><img src="assets/readme/stats.svg" width="100%" alt="72 hour horizon, 4 model types, hourly ingestion, daily retraining"/></a></p>
 
 <br/>
 
-<h3><img src="assets/readme/s-overview.svg" width="100%" alt="Overview"/></h3>
+<h3><a href="#readme"><img src="assets/readme/s-overview.svg" width="100%" alt="Overview"/></a></h3>
 
 Pearls AQI forecasts Islamabad's air quality one, two and three days ahead. I built it as my 10Pearls data science internship project, and as a working product rather than a notebook: it collects its own data, retrains itself, picks the best model per horizon and serves the forecast to a live dashboard.
 
@@ -27,13 +27,13 @@ Pearls AQI forecasts Islamabad's air quality one, two and three days ahead. I bu
 
 <br/>
 
-<h3><img src="assets/readme/s-flow.svg" width="100%" alt="Architecture"/></h3>
+<h3><a href="#readme"><img src="assets/readme/s-flow.svg" width="100%" alt="Architecture"/></a></h3>
 
-<p align="center"><img src="assets/readme/flow.svg" width="100%" alt="Open-Meteo to features to MongoDB to training to FastAPI to Next.js"/></p>
+<p align="center"><a href="#readme"><img src="assets/readme/flow.svg" width="100%" alt="Open-Meteo to features to MongoDB to training to FastAPI to Next.js"/></a></p>
 
 <br/>
 
-<h3><img src="assets/readme/s-results.svg" width="100%" alt="Results"/></h3>
+<h3><a href="#readme"><img src="assets/readme/s-results.svg" width="100%" alt="Results"/></a></h3>
 
 Every training run compares Ridge, Random Forest, Gradient Boosting and an MLP, then promotes a champion for each horizon. This is the June 2026 snapshot:
 
@@ -47,7 +47,7 @@ Day +1 is useful. A negative R2 means days +2 and +3 still do worse than predict
 
 <br/>
 
-<h3><img src="assets/readme/s-auto.svg" width="100%" alt="Automation"/></h3>
+<h3><a href="#readme"><img src="assets/readme/s-auto.svg" width="100%" alt="Automation"/></a></h3>
 
 | Workflow | Schedule | Job |
 |---|---|---|
@@ -57,13 +57,13 @@ Day +1 is useful. A negative R2 means days +2 and +3 still do worse than predict
 
 <br/>
 
-<h3><img src="assets/readme/s-stack.svg" width="100%" alt="Tech stack"/></h3>
+<h3><a href="#readme"><img src="assets/readme/s-stack.svg" width="100%" alt="Tech stack"/></a></h3>
 
-<p align="center"><img src="assets/readme/stack.svg" width="100%" alt="Python, scikit-learn, Pandas, MongoDB, FastAPI, GitHub Actions, Next.js 14, Vercel"/></p>
+<p align="center"><a href="#readme"><img src="assets/readme/stack.svg" width="100%" alt="Python, scikit-learn, Pandas, MongoDB, FastAPI, GitHub Actions, Next.js 14, Vercel"/></a></p>
 
 <br/>
 
-<h3><img src="assets/readme/s-start.svg" width="100%" alt="Quick start"/></h3>
+<h3><a href="#readme"><img src="assets/readme/s-start.svg" width="100%" alt="Quick start"/></a></h3>
 
 **Backend**
 
@@ -97,7 +97,7 @@ npm run dev
 
 <br/>
 
-<h3><img src="assets/readme/s-evidence.svg" width="100%" alt="Evidence"/></h3>
+<h3><a href="#readme"><img src="assets/readme/s-evidence.svg" width="100%" alt="Evidence"/></a></h3>
 
 <details>
 <summary><b>MongoDB Atlas</b></summary>
@@ -171,7 +171,7 @@ npm run dev
 
 <br/>
 
-<p align="center"><img src="assets/readme/footer.svg" width="100%" alt="Built by Salman Khan"/></p>
+<p align="center"><a href="https://github.com/codewithsalty"><img src="assets/readme/footer.svg" width="100%" alt="Built by Salman Khan"/></a></p>
 
 <p align="center">
   <a href="https://github.com/codewithsalty">GitHub</a> &nbsp;·&nbsp; <a href="https://www.linkedin.com/in/s4lmankhan">LinkedIn</a> &nbsp;·&nbsp; <a href="https://salman-khan.dev">Portfolio</a> &nbsp;·&nbsp; <a href="mailto:codewithsalty@gmail.com">Email</a>
